@@ -12,11 +12,16 @@ Sistem notifikasi suara QRIS masuk (*DIY Soundbox*) dengan arsitektur lintas jar
        ▼
 [Laptop Kasir Windows: System Tray Agent + Local Audio Cache]
        └── Bunyi instan (5 ms delay -> tergantung seberapa cepat notif dana muncul) + Popup Windows Toast
+
+
+Display GUI server in desktop
+![Tampilan aplikasi] (https://github.com/MARW00D/Dana-notif-system-toko/blob/d9dd4ee6267fab1d66d217229e1853b2ef921b35/Images/Qris%20Notif-1.png)
+
 ```
 
 ---
 
-## Pembagian Folder
+# Pembagian Folder
 
 Proyek ini sudah dipisahkan menjadi 3 folder sesuai perangkat masing-masing agar mudah disalin/di-deploy:
 
@@ -37,5 +42,5 @@ Tata cara setup di HP Android (Handphone support app DANA + app MacroDroid). Tid
 cukup ikuti panduan di `3-panduan-mobile/macrodroid_setup.md`. 
 
 
-Display GUI server in desktop
-![Tampilan aplikasi] (https://github.com/MARW00D/Dana-notif-system-toko/blob/d9dd4ee6267fab1d66d217229e1853b2ef921b35/Images/Qris%20Notif-1.png)
+
+
