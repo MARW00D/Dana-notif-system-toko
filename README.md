@@ -4,6 +4,9 @@ Sistem notifikasi suara QRIS masuk (*DIY Soundbox*) dengan arsitektur lintas jar
 
 | **`Workflow app/`** | 
 
+### Workflow App
+
+```text
 [HP Android + DANA + Install app "MacroDroid" untuk trigger notif]
        │  HTTPS POST /notify (X-API-Key)
        ▼
@@ -12,6 +15,8 @@ Sistem notifikasi suara QRIS masuk (*DIY Soundbox*) dengan arsitektur lintas jar
        ▼
 [Laptop Kasir Windows: System Tray Agent + Local Audio Cache]
        └── Bunyi instan (5 ms delay -> tergantung seberapa cepat notif dana muncul) + Popup Windows Toast
+```
+
 
 ```
 
@@ -49,3 +54,6 @@ Display System Tray di desktop
 
 Display Setting MacroDroid
 ![Tampilan aplikasi](Images/Image-phoneall.png)
+
+<h2 align="center">Cara pakai cukup download semua resource di repo ini dan ikuti tutorialnya</h2>
+
