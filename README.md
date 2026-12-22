@@ -13,12 +13,6 @@ Sistem notifikasi suara QRIS masuk (*DIY Soundbox*) dengan arsitektur lintas jar
 [Laptop Kasir Windows: System Tray Agent + Local Audio Cache]
        └── Bunyi instan (5 ms delay -> tergantung seberapa cepat notif dana muncul) + Popup Windows Toast
 
-
-Display GUI server in desktop
-
-![Tampilan aplikasi](Images/Qris%20Notif-1.png)
-
-
 ```
 
 ---
@@ -45,4 +39,13 @@ cukup ikuti panduan di `3-panduan-mobile/macrodroid_setup.md`.
 
 
 
+```
+Display GUI server di brwoser
+![Tampilan aplikasi](Images/Qris%20Notif-1.png)
 
+Display System Tray di desktop
+
+![Tampilan aplikasi](Images/Qris%20Notif-2.png)
+
+Display Setting MacroDroid
+![Tampilan aplikasi](Images/Image-phoneall.png)
