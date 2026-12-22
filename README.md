@@ -15,7 +15,7 @@ Sistem notifikasi suara QRIS masuk (*DIY Soundbox*) dengan arsitektur lintas jar
 
 
 Display GUI server in desktop
-![Tampilan aplikasi] (https://github.com/MARW00D/Dana-notif-system-toko/blob/d9dd4ee6267fab1d66d217229e1853b2ef921b35/Images/Qris%20Notif-1.png)
+![Tampilan aplikasi] (Images/Qris Notif-1.png)
 
 ```
 
