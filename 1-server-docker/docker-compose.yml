@@ -1,0 +1,12 @@
+services:
+  qris-speaker:
+    build: .
+    container_name: qris-speaker
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "${PORT:-8765}:8765"
+    volumes:
+      - ./data:/app/data
+      - ./audio:/app/audio

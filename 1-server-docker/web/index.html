@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QRIS Speaker — Dashboard Kasir</title>
+  <link rel="manifest" href="/static/manifest.json" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <!-- Modal API Key -->
+  <div id="authModal" class="modal hidden">
+    <div class="modal-card">
+      <h2>Masuk Dashboard QRIS Speaker</h2>
+      <p class="muted">Masukkan <strong>API_KEY</strong> sesuai konfigurasi <code>.env</code> di server Docker kamu.</p>
+      <form id="authForm">
+        <input type="password" id="apiKeyInput" placeholder="Masukkan API Key..." required autocomplete="off" />
+        <div id="authError" class="error-text hidden"></div>
+        <button type="submit" class="btn btn-primary full-width">Masuk</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Banner Notifikasi Besar Saat QRIS Masuk -->
+  <div id="liveBanner" class="live-banner hidden">
+    <div class="live-banner-badge">QRIS MASUK</div>
+    <div id="liveBannerAmount" class="live-banner-amount">Rp 0</div>
+    <div id="liveBannerMeta" class="live-banner-meta">-</div>
+  </div>
+
+  <div class="container">
+    <header class="topbar">
+      <div>
+        <h1>QRIS Speaker <span class="badge-dana">DANA</span></h1>
+        <p class="subtitle">Monitor Notifikasi QRIS &amp; Status Speaker Laptop Kasir</p>
+      </div>
+      <div class="topbar-actions">
+        <div id="wsStatus" class="pill pill-offline">● Terputus</div>
+        <div id="trayStatus" class="pill pill-neutral">💻 0 Laptop Online</div>
+        <button id="browserAudioBtn" class="btn btn-outline" title="Opsional: bunyikan juga di browser ini">
+          🔇 Speaker Browser: Mati
+        </button>
+        <button id="logoutBtn" class="btn btn-ghost" title="Ganti API Key">Keluar</button>
+      </div>
+    </header>
+
+    <!-- Kartu Ringkasan -->
+    <section class="stats-grid">
+      <div class="card stat-card accent">
+        <div class="stat-label">Total QRIS Hari Ini (Real)</div>
+        <div id="totalToday" class="stat-value">Rp 0</div>
+        <div id="dateLabel" class="stat-sub">-</div>
+      </div>
+      <div class="card stat-card">
+        <div class="stat-label">Jumlah Transaksi Hari Ini</div>
+        <div id="countToday" class="stat-value">0</div>
+        <div class="stat-sub">Tidak termasuk transaksi simulasi</div>
+      </div>
+      <div class="card stat-card">
+        <div class="stat-label">Status Audio Soundbox</div>
+        <div id="audioStatusText" class="stat-value small">Memeriksa...</div>
+        <div id="connectedList" class="stat-sub">Belum ada perangkat terhubung</div>
+      </div>
+    </section>
+
+    <!-- Panel Simulasi Test -->
+    <section class="card test-panel">
+      <div class="panel-header">
+        <div>
+          <h3>Tes Speaker Kasir</h3>
+          <p class="muted">Klik nominal di bawah untuk mengetes bunyi di Laptop Kasir (Tray Agent) secara real-time.</p>
+        </div>
+        <div class="quick-amounts">
+          <button class="btn btn-chip" data-amount="5000">Rp 5.000</button>
+          <button class="btn btn-chip" data-amount="15000">Rp 15.000</button>
+          <button class="btn btn-chip" data-amount="25000">Rp 25.000</button>
+          <button class="btn btn-chip" data-amount="125500">Rp 125.500</button>
+        </div>
+      </div>
+      <form id="customTestForm" class="inline-form">
+        <input type="number" id="testAmount" min="1" max="999999999" value="25000" placeholder="Nominal (Rp)" required />
+        <input type="text" id="testSender" placeholder="Nama pengirim (opsional)" value="Tes Pelanggan" />
+        <button type="submit" class="btn btn-primary">🔊 Kirim Tes Suara</button>
+      </form>
+    </section>
+
+    <!-- Tab Riwayat & Raw Log -->
+    <section class="card">
+      <div class="tabs-bar">
+        <div class="tabs">
+          <button class="tab active" data-tab="transactions">Riwayat Transaksi</button>
+          <button class="tab" data-tab="rawlogs">Raw Notifikasi DANA (Debug)</button>
+        </div>
+        <div class="tab-tools">
+          <input type="date" id="dateFilter" />
+          <button id="refreshBtn" class="btn btn-outline">↻ Refresh</button>
+          <button id="exportBtn" class="btn btn-outline">⬇ Export CSV</button>
+          <button id="clearTestBtn" class="btn btn-outline" title="Hapus transaksi simulasi saja">🧹 Hapus Simulasi</button>
+          <button id="clearAllBtn" class="btn btn-danger" title="Hapus seluruh isi tab yang sedang dibuka">🗑️ Hapus Semua</button>
+        </div>
+      </div>
+
+      <!-- Tabel Transaksi -->
+      <div id="tab-transactions" class="tab-content active">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Waktu</th>
+                <th>Nominal</th>
+                <th>Pengirim</th>
+                <th>Sumber</th>
+                <th>Pesan Asli</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="txTableBody">
+              <tr><td colspan="6" class="empty">Belum ada transaksi.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tabel Raw Log (Untuk cek format teks notif DANA dari Realme 5) -->
+      <div id="tab-rawlogs" class="tab-content">
+        <p class="muted raw-hint">
+          Semua notifikasi yang dikirim MacroDroid dari Realme 5 tercatat di sini (termasuk promo yang diabaikan).
+          Gunakan tab ini saat pertama kali mengetes notifikasi DANA asli.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Waktu</th>
+                <th>Status</th>
+                <th>Alasan</th>
+                <th>App</th>
+                <th>Judul &amp; Isi Notifikasi</th>
+              </tr>
+            </thead>
+            <tbody id="rawTableBody">
+              <tr><td colspan="5" class="empty">Belum ada log notifikasi.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
