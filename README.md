@@ -36,3 +36,6 @@ Lihat `2-app-desktop/README.md`.
 Tata cara setup di HP Android (Handphone support app DANA + app MacroDroid). Tidak ada file program yang perlu di-deploy
 cukup ikuti panduan di `3-panduan-mobile/macrodroid_setup.md`. 
 
+
+Display 
+![Tampilan aplikasi] ()
