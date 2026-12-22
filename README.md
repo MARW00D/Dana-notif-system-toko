@@ -15,7 +15,9 @@ Sistem notifikasi suara QRIS masuk (*DIY Soundbox*) dengan arsitektur lintas jar
 
 
 Display GUI server in desktop
-![Tampilan aplikasi] (Images/Qris Notif-1.png)
+
+![Tampilan aplikasi](Images/Qris%20Notif-1.png)
+
 
 ```
 
