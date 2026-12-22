@@ -45,14 +45,16 @@ cukup ikuti panduan di `3-panduan-mobile/macrodroid_setup.md`.
 
 
 ```
-Display GUI server di brwoser
+<h4 align="center">Display GUI server di browser</h4>
+
 ![Tampilan aplikasi](Images/Qris%20Notif-1.png)
 
-Display System Tray di desktop
+<h4 align="center">Display System Tray di desktop</h4>
 
 ![Tampilan aplikasi](Images/Qris%20Notif-2.png)
 
-Display Setting MacroDroid
+<h4 align="center">Display Setting MacroDroid</h4>
+
 ![Tampilan aplikasi](Images/Image-phoneall.png)
 
 <h2 align="center">Cara pakai cukup download semua resource di repo ini dan ikuti tutorialnya</h2>
