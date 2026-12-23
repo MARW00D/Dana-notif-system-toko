@@ -1,0 +1,9 @@
+{
+  "server_url": "https://GANTI_DENGAN_DOMAINMU",
+  "api_key": "GANTI_INI_DENGAN_KEY_TOKENMU",
+  "client_name": "Laptop-Kasir",
+  "volume": 100,
+  "show_toast": true,
+  "start_muted": false,
+  "verify_ssl": true
+}
