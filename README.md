@@ -1,4 +1,4 @@
-# QRIS Speaker (trigger Mobile Notification → Homeserver Docker → Laptop Kasir System Tray)
+# QRIS Speaker (trigger Mobile Notification → Docker → Laptop Kasir System Tray)
 
 Sistem notifikasi suara QRIS masuk (*DIY Soundbox*) dengan arsitektur lintas jaringan:
 
